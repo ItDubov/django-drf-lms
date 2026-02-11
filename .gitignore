@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.env
+
+# Virtual environments
+.venv/
+.env/
+*.venv/
+testpoetry-*/  # poetry виртуальные окружения
+
+# Django
+db.sqlite3
+/media/
+*.log
+
+# VSCode / PyCharm
+.vscode/
+.idea/
+
+# Poetry
+poetry.lock
