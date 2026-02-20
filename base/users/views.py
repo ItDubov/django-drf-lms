@@ -3,7 +3,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from .models import Payment, User
 from .serializers import PaymentSerializer, UserSerializer, UserRegisterSerializer
 from rest_framework.permissions import AllowAny, IsAuthenticated
-from materials.permissions import IsOwnerOrModer
+from materials.permissions import IsOwnerOrReadOnlyForModer
 
 
 
@@ -36,5 +36,5 @@ class UserListAPIView(generics.ListAPIView):
 class UserRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
-    permission_classes = [IsAuthenticated, IsOwnerOrModer]
+    permission_classes = [IsAuthenticated, IsOwnerOrReadOnlyForModer]
 

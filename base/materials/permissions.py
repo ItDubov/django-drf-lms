@@ -4,7 +4,6 @@ class IsModer(permissions.BasePermission):
     """
     Позволяет доступ только пользователям из группы 'moderators'.
     """
-
     def has_permission(self, request, view):
         return bool(
             request.user and
@@ -12,15 +11,22 @@ class IsModer(permissions.BasePermission):
             request.user.groups.filter(name='moderators').exists()
         )
 
-
-class IsOwnerOrModer(permissions.BasePermission):
+class IsOwner(permissions.BasePermission):
     """
-    Позволяет владельцу объекта или модератору редактировать/просматривать объект.
+    Позволяет владельцу объекта редактировать/просматривать объект.
     """
-
     def has_object_permission(self, request, view, obj):
-        # Модератор может делать что угодно, кроме создания и удаления (логика контроллера)
+        return obj.owner == request.user
+
+class IsOwnerOrReadOnlyForModer(permissions.BasePermission):
+    """
+    Разрешает модератору только просмотр объектов.
+    Владельцу разрешает полный доступ.
+    """
+    def has_object_permission(self, request, view, obj):
+        # Если пользователь модератор
         if request.user.groups.filter(name='moderators').exists():
-            return True
-        # Остальные пользователи могут работать только со своими объектами
+            # Модератор может только GET, HEAD, OPTIONS
+            return request.method in permissions.SAFE_METHODS
+        # Владельцы могут всё
         return obj.owner == request.user
