@@ -1,5 +1,5 @@
 """
-URL configuration for config project.
+URL configuration for base project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/5.2/topics/http/urls/
@@ -16,9 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from .views import index
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('materials.urls')),
+    path('api/users/', include('users.urls')),
+    path('', index, name='home'),
 ]
