@@ -1,11 +1,19 @@
 from rest_framework import serializers
 from .models import Course, Lesson
+from .validators import validate_youtube_link
 
 
 class LessonSerializer(serializers.ModelSerializer):
+
+    video_url = serializers.URLField(
+        required=False,
+        allow_null=True,
+        validators=[validate_youtube_link]
+    )
+
     class Meta:
         model = Lesson
-        fields = '__all__'
+        fields = "__all__"
 
 
 class CourseSerializer(serializers.ModelSerializer):
@@ -35,4 +43,6 @@ class CourseSerializer(serializers.ModelSerializer):
         if not request or not request.user.is_authenticated:
             return False
 
-        return obj.subscriptions.filter(user=request.user).exists()
+        return obj.subscriptions.filter(
+            user=request.user
+        ).exists()

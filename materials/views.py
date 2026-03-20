@@ -8,7 +8,7 @@ from django.shortcuts import get_object_or_404
 from .permissions import IsModer, IsOwner
 from .models import Course, Lesson, Subscription
 from .serializers import CourseSerializer, LessonSerializer
-from .paginators import CoursePagination, LessonPagination, MaterialsPagination
+from .paginators import MaterialsPagination
 
 
 # =======================
@@ -17,7 +17,6 @@ from .paginators import CoursePagination, LessonPagination, MaterialsPagination
 
 class CourseViewSet(viewsets.ModelViewSet):
     serializer_class = CourseSerializer
-    pagination_class = CoursePagination
     pagination_class = MaterialsPagination
 
     def get_queryset(self):
@@ -59,9 +58,7 @@ class CourseViewSet(viewsets.ModelViewSet):
 
 class LessonListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = LessonSerializer
-    pagination_class = LessonPagination
     pagination_class = MaterialsPagination
-
 
     def get_queryset(self):
         queryset = Lesson.objects.select_related("owner", "course")
@@ -85,7 +82,8 @@ class LessonListCreateAPIView(generics.ListCreateAPIView):
         serializer.save(owner=self.request.user)
 
 
-class LessonRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
+class LessonRetrieveUpdateDestroyAPIView(generics.
+                                         RetrieveUpdateDestroyAPIView):
     serializer_class = LessonSerializer
 
     def get_queryset(self):

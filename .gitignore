@@ -8,7 +8,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
-.env/
+base/.env/
 *.venv/
 testpoetry-*/  # poetry виртуальные окружения
 

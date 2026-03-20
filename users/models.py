@@ -4,6 +4,7 @@ from materials.models import Course, Lesson
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.models import BaseUserManager
 
+
 class UserManager(BaseUserManager):
     use_in_migrations = True
 
@@ -52,11 +53,19 @@ class Payment(models.Model):
         ('transfer', 'Bank Transfer'),
     ]
 
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='payments')
-    course = models.ForeignKey(Course, on_delete=models.SET_NULL, null=True, blank=True)
-    lesson = models.ForeignKey(Lesson, on_delete=models.SET_NULL, null=True, blank=True)
-    amount = models.DecimalField(max_digits=10, decimal_places=2)
-    payment_method = models.CharField(max_length=20, choices=PAYMENT_METHODS)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,
+                             on_delete=models.CASCADE,
+                             related_name='payments')
+    course = models.ForeignKey(Course,
+                               on_delete=models.SET_NULL,
+                               null=True, blank=True)
+    lesson = models.ForeignKey(Lesson,
+                               on_delete=models.SET_NULL,
+                               null=True, blank=True)
+    amount = models.DecimalField(max_digits=10,
+                                 decimal_places=2)
+    payment_method = models.CharField(max_length=20,
+                                      choices=PAYMENT_METHODS)
     date = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -66,4 +75,3 @@ class Payment(models.Model):
     def __str__(self):
         target = self.course if self.course else self.lesson
         return f"{self.user.email} - {target} - {self.amount}"
-

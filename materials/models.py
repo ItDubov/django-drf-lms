@@ -10,7 +10,9 @@ class Course(models.Model):
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name='courses'
+        related_name='courses',
+        null=True,  # разрешаем пустое значение
+        blank=True
     )
 
     def __str__(self):
